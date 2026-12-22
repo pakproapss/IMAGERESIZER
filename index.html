@@ -1,141 +1,371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="B7v3wtEROHaHdq3kPpHd_0P2X6iglJ6dh3q3ZxSPQfw" />
-
-  <!-- SEO Meta Tags -->
-  <title>Image Resizer Pro - Free Online Image Resizer, Compressor & Converter</title>
-  <meta name="description" content="Experience lightning-fast online image resizing without losing quality. Easily resize, crop, compress, and convert images to WEBP, JPEG, or PNG in seconds for free. No login required.">
-  <meta name="keywords" content="image resizer, free online image resizer, resize image, compress image, convert image to webp, photo resizer, jpg to png, image optimizer, Irfan Peshawari">
-  <meta name="author" content="Irfan Peshawari">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph / Social Media SEO -->
-  <meta property="og:title" content="Image Resizer Pro - Resize, Compress & Convert Images Online">
-  <meta property="og:description" content="Free online tool to resize, compress, and convert images in seconds without losing quality.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="Gemini_Generated_Image_fizdgdfizdgdfizd.png">
-
-  <!-- Twitter Card SEO -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Image Resizer Pro - Free Online Image Resizer">
-  <meta name="twitter:description" content="Resize, compress, and convert images to WEBP, JPEG, or PNG directly in your browser.">
-  <meta name="twitter:image" content="Gemini_Generated_Image_fizdgdfizdgdfizd.png">
-
-  <!-- Structured Data (Schema.org) for Google Search -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Image Resizer Pro",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "All",
-    "description": "Free online image resizer, compressor, and format converter supporting WEBP, JPEG, and PNG.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "author": {
-      "@type": "Person",
-      "name": "Irfan Peshawari",
-      "email": "irfandashiboyyt@gmail.com"
-    }
-  }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Resizer</title>
   <style>
     :root {
-      --primary: #0066cc;
-      --primary-dark: #004c99;
-      --dark: #1f242d;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #222222;
-      --muted: #666666;
-      --accent: #ffaa00;
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-hover: #1f6feb;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      padding: 24px;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: var(--card);
-      border-bottom: 1px solid #e2e6ec;
-      padding: 14px 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
     }
 
-    .logo {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    nav ul {
-      list-style: none;
+    h1 {
       margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
+      font-size: 1.5rem;
     }
 
-    nav a {
-      color: var(--dark);
-      text-decoration: none;
-      font-weight: 600;
+    .dropzone {
+      border: 2px dashed var(--border);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 36px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
     }
 
-    nav a:hover {
-      color: var(--primary);
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(47, 129, 247, 0.08);
     }
 
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-free,
-    .btn-pro {
-      padding: 8px 16px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 700;
+    .dropzone p {
+      margin: 6px 0 0;
+      color: var(--muted);
       font-size: 0.92rem;
     }
 
-    .btn-free {
-      background: #eef4fb;
-      color: var(--primary);
+    .controls {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      align-items: end;
     }
 
-    .btn-pro {
-      background: linear-gradient(135deg, #ffcc00, #ff9900);
-      color: #111;
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
-    .ad-banner-wrap {
-      margin: 20px
+    input[type="number"],
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    canvas,
+    img.orig {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      background: repeating-conic-gradient(#222 0% 25%, #2c2c2c 0% 50%) 50% / 16px 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <h1>Image Resizer</h1>
+
+    <div id="dropzone" class="dropzone" role="button" tabindex="0">
+      <strong>Drop an image here or click to choose</strong>
+      <p>Supports PNG, JPEG, WebP — processed locally in your browser</p>
+      <input id="fileInput" type="file" accept="image/*" hidden />
+    </div>
+
+    <section class="controls">
+      <label>
+        Width (px)
+        <input id="widthInput" type="number" min="1" max="10000" placeholder="Auto" />
+      </label>
+
+      <label>
+        Height (px)
+        <input id="heightInput" type="number" min="1" max="10000" placeholder="Auto" />
+      </label>
+
+      <label>
+        Format
+        <select id="formatSelect">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      </label>
+
+      <label>
+        Quality (0.1–1.0)
+        <input id="qualityInput" type="number" min="0.1" max="1" step="0.05" value="0.9" />
+      </label>
+
+      <label class="checkbox-row">
+        <input id="lockRatio" type="checkbox" checked />
+        Lock aspect ratio
+      </label>
+
+      <div class="actions">
+        <button id="downloadBtn" type="button" disabled>Download</button>
+        <button id="resetBtn" type="button" class="secondary" disabled>Reset</button>
+      </div>
+    </section>
+
+    <section class="preview-grid">
+      <div class="card">
+        <h2>Original</h2>
+        <div id="origMeta" class="meta">No image loaded</div>
+        <img id="origImg" class="orig" alt="Original preview" hidden />
+      </div>
+
+      <div class="card">
+        <h2>Resized Preview</h2>
+        <div id="outMeta" class="meta">Waiting for image</div>
+        <canvas id="canvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const formatSelect = document.getElementById("formatSelect");
+    const qualityInput = document.getElementById("qualityInput");
+    const lockRatio = document.getElementById("lockRatio");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const origImg = document.getElementById("origImg");
+    const origMeta = document.getElementById("origMeta");
+    const outMeta = document.getElementById("outMeta");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let sourceImage = null;
+    let sourceName = "image";
+    let aspectRatio = 1;
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB"];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / 1024 ** i).toFixed(1)} ${units[i]}`;
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      sourceName = file.name.replace(/\.[^.]+$/, "") || "resized";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          sourceImage = img;
+          aspectRatio = img.naturalWidth / img.naturalHeight;
+
+          origImg.src = img.src;
+          origImg.hidden = false;
+          origMeta.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${formatBytes(file.size)}`;
+
+          widthInput.value = img.naturalWidth;
+          heightInput.value = img.naturalHeight;
+
+          downloadBtn.disabled = false;
+          resetBtn.disabled = false;
+          renderPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPreview() {
+      if (!sourceImage) return;
+
+      const targetW = Math.max(1, parseInt(widthInput.value, 10) || sourceImage.naturalWidth);
+      const targetH = Math.max(1, parseInt(heightInput.value, 10) || sourceImage.naturalHeight);
+      const mime = formatSelect.value;
+      const quality = Math.min(1, Math.max(0.1, parseFloat(qualityInput.value) || 0.9));
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.clearRect(0, 0, targetW, targetH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(sourceImage, 0, 0, targetW, targetH);
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        outMeta.textContent = `${targetW} × ${targetH} px · ~${formatBytes(blob.size)}`;
+      }, mime, quality);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      loadFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+
+    widthInput.addEventListener("input", () => {
+      if (!sourceImage) return;
+      const w = parseInt(widthInput.value, 10);
+      if (lockRatio.checked && w > 0) {
+        heightInput.value = Math.max(1, Math.round(w / aspectRatio));
+      }
+      renderPreview();
+    });
+
+    heightInput.addEventListener("input", () => {
+      if (!sourceImage) return;
+      const h = parseInt(heightInput.value, 10);
+      if (lockRatio.checked && h > 0) {
+        widthInput.value = Math.max(1, Math.round(h * aspectRatio));
+      }
+      renderPreview();
+    });
+
+    formatSelect.addEventListener("change", renderPreview);
+    qualityInput.addEventListener("input", renderPreview);
+
+    resetBtn.addEventListener("click", () => {
+      if (!sourceImage) return;
+      widthInput.value = sourceImage.naturalWidth;
+      heightInput.value = sourceImage.naturalHeight;
+      qualityInput.value = 0.9;
+      renderPreview();
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!sourceImage) return;
+      const mime = formatSelect.value;
+      const quality = Math.min(1, Math.max(0.1, parseFloat(qualityInput.value) || 0.9));
+      const ext = mime === "image/jpeg" ? "jpg" : mime.split("/")[1];
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${sourceName}-${canvas.width}x${canvas.height}.${ext}`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }, mime, quality);
+    });
+  </script>
+</body>
+</html>
