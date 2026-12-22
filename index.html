@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Professional Online Image Resizer - Fast & Free</title>
   <meta name="description" content="Resize your images quickly, easily, and securely right in your browser. Supports PNG, JPEG, and WebP.">
-  <script data-cfasync="false" src="https://abscloud.org/1/6b19651246850a809ab94eeecf2825cf"></script>
   <style>
     :root {
       --bg: #ffffff;
@@ -245,4 +244,381 @@
       padding-top: 40px;
     }
 
-    .info-section h2 { font-size: 2.2rem; margin-bottom: 16px; color:
+    .info-section h2 { font-size: 2.2rem; margin-bottom: 16px; color: var(--text); }
+    .info-section p { color: var(--muted); margin-bottom: 20px; font-size: 1.1rem; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin: 36px 0;
+    }
+
+    .step-card {
+      background: var(--panel);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .step-card h3 { margin-bottom: 12px; color: var(--accent); font-size: 1.3rem; }
+
+    .author-section {
+      text-align: center;
+      background: var(--panel);
+      padding: 50px;
+      border-radius: 25px;
+      border: 2px solid var(--border);
+      margin-top: 60px;
+    }
+
+    .author-img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 24px;
+      border: 5px solid var(--accent);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .author-title { font-weight: 800; color: var(--accent); font-size: 1.3rem; text-transform: uppercase; letter-spacing: 1px; }
+    .author-name { font-size: 2rem; font-weight: 900; margin: 8px 0; color: var(--text); }
+    .author-email { color: var(--muted); text-decoration: none; font-size: 1.2rem; font-weight: 600; transition: color 0.2s; }
+    .author-email:hover { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: var(--muted);
+      border-top: 2px solid var(--border);
+      margin-top: 80px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ImageResizer</div>
+    <nav>
+      <a href="#resizer">Tool</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#about">About</a>
+      <select class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+      </select>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Top Desktop Banner Ad (728x90) -->
+    <div class="ad-slot ad-desktop">
+      <script>
+        atOptions = {
+          'key' : '56b49bc268545f28ccecea7cd143b73c',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/56b49bc268545f28ccecea7cd143b73c"></script>
+    </div>
+
+    <!-- Top Mobile Banner Ad (320x50) -->
+    <div class="ad-slot ad-mobile">
+      <script>
+        atOptions = {
+          'key' : 'e24e503cf69c5a30e0a76c932156582c',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/e24e503cf69c5a30e0a76c932156582c"></script>
+    </div>
+
+    <section class="hero">
+      <h1>Professional Online Image Resizer</h1>
+      <p>Resize your images quickly, easily, and securely right in your browser.</p>
+    </section>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Perfect Quality</h3>
+        <p>Maintain crisp definition with high-quality algorithms.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Lightning Fast</h3>
+        <p>Instant processing directly on your device.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy to Use</h3>
+        <p>Simple interface designed for quick adjustments.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Free</h3>
+        <p>100% free with no hidden subscriptions.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Privacy Guarantee</h3>
+        <p>Your files never leave your computer.</p>
+      </div>
+    </div>
+
+    <section id="resizer" class="resizer-box">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0">
+        <strong>Drop an image here or click to upload</strong>
+        <p>Supports PNG, JPEG, WebP</p>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </div>
+
+      <div class="controls">
+        <div class="control-group">
+          <label for="widthInput">Width (px)</label>
+          <input id="widthInput" type="number" min="1" max="10000" placeholder="Manual Input">
+        </div>
+        <div class="control-group">
+          <label for="heightInput">Height (px)</label>
+          <input id="heightInput" type="number" min="1" max="10000" placeholder="Manual Input">
+        </div>
+        <div class="control-group">
+          <label for="formatSelect">Format</label>
+          <select id="formatSelect">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="qualityInput">Quality (0.1–1.0)</label>
+          <input id="qualityInput" type="number" min="0.1" max="1" step="0.05" value="0.9">
+        </div>
+        <div class="checkbox-row">
+          <input id="lockRatio" type="checkbox" checked>
+          <label for="lockRatio">Lock aspect ratio</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="downloadBtn" type="button" disabled>Download Image</button>
+        <button id="resetBtn" type="button" class="secondary" disabled>Reset</button>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-card">
+          <h3>Original</h3>
+          <div id="origMeta" class="meta-info">No image loaded</div>
+          <img id="origImg" hidden alt="Original">
+        </div>
+        <div class="preview-card">
+          <h3>Resized Preview</h3>
+          <div id="outMeta" class="meta-info">Waiting for image</div>
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Native Banner Ad -->
+    <div class="ad-slot">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0606104367bae0d572436aa7f398ccab"></script>
+      <div id="container-0606104367bae0d572436aa7f398ccab"></div>
+    </div>
+
+    <section id="how-it-works" class="info-section">
+      <h2>How it Works</h2>
+      <p>Follow these simple steps to resize your images in seconds.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>1. Upload</h3>
+          <p>Drag and drop your image into the dropzone or click to select a file from your device.</p>
+        </div>
+        <div class="step-card">
+          <h3>2. Adjust Settings</h3>
+          <p>Enter your desired width or height. Aspect ratio is locked automatically to prevent distortion.</p>
+        </div>
+        <div class="step-card">
+          <h3>3. Download</h3>
+          <p>Preview the result in real-time and click download to save your newly resized image.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="info-section">
+      <h2>About Our App</h2>
+      <p>This Image Resizer is built to provide a fast, secure, and reliable solution for all your image manipulation needs. By performing all processing locally using browser technologies, we ensure that your private photos remain strictly on your device.</p>
+      
+      <div class="author-section">
+        <img src="Gemini_Generated_Image_fizdgdfizdgdfizd.png" alt="Irfan Peshawari" class="author-img">
+        <div class="author-title">CEO of Image Resizer</div>
+        <div class="author-name">Irfan Peshawari</div>
+        <a href="mailto:irfandasiboyyt@gmail.com" class="author-email">irfandasiboyyt@gmail.com</a>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 ImageResizer. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const widthInput = document.getElementById("widthInput");
+    const heightInput = document.getElementById("heightInput");
+    const formatSelect = document.getElementById("formatSelect");
+    const qualityInput = document.getElementById("qualityInput");
+    const lockRatio = document.getElementById("lockRatio");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const origImg = document.getElementById("origImg");
+    const origMeta = document.getElementById("origMeta");
+    const outMeta = document.getElementById("outMeta");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let sourceImage = null;
+    let sourceName = "image";
+    let aspectRatio = 1;
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 B";
+      const units = ["B", "KB", "MB"];
+      const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+      return `${(bytes / 1024 ** i).toFixed(1)} ${units[i]}`;
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith("image/")) return;
+      sourceName = file.name.replace(/\.[^.]+$/, "") || "resized";
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          sourceImage = img;
+          aspectRatio = img.naturalWidth / img.naturalHeight;
+
+          origImg.src = img.src;
+          origImg.hidden = false;
+          origMeta.textContent = `${img.naturalWidth} × ${img.naturalHeight} px · ${formatBytes(file.size)}`;
+
+          widthInput.placeholder = img.naturalWidth;
+          heightInput.placeholder = img.naturalHeight;
+
+          downloadBtn.disabled = false;
+          resetBtn.disabled = false;
+          renderPreview();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPreview() {
+      if (!sourceImage) return;
+
+      const targetW = Math.max(1, parseInt(widthInput.value, 10) || sourceImage.naturalWidth);
+      const targetH = Math.max(1, parseInt(heightInput.value, 10) || sourceImage.naturalHeight);
+      const mime = formatSelect.value;
+      const quality = Math.min(1, Math.max(0.1, parseFloat(qualityInput.value) || 0.9));
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.clearRect(0, 0, targetW, targetH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(sourceImage, 0, 0, targetW, targetH);
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        outMeta.textContent = `${targetW} × ${targetH} px · ~${formatBytes(blob.size)}`;
+      }, mime, quality);
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      loadFile(e.dataTransfer.files[0]);
+    });
+
+    fileInput.addEventListener("change", () => loadFile(fileInput.files[0]));
+
+    widthInput.addEventListener("input", () => {
+      if (!sourceImage) return;
+      const w = parseInt(widthInput.value, 10);
+      if (lockRatio.checked && w > 0) {
+        heightInput.value = Math.max(1, Math.round(w / aspectRatio));
+      }
+      renderPreview();
+    });
+
+    heightInput.addEventListener("input", () => {
+      if (!sourceImage) return;
+      const h = parseInt(heightInput.value, 10);
+      if (lockRatio.checked && h > 0) {
+        widthInput.value = Math.max(1, Math.round(h * aspectRatio));
+      }
+      renderPreview();
+    });
+
+    formatSelect.addEventListener("change", renderPreview);
+    qualityInput.addEventListener("input", renderPreview);
+
+    resetBtn.addEventListener("click", () => {
+      if (!sourceImage) return;
+      widthInput.value = "";
+      heightInput.value = "";
+      qualityInput.value = 0.9;
+      widthInput.placeholder = sourceImage.naturalWidth;
+      heightInput.placeholder = sourceImage.naturalHeight;
+      renderPreview();
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!sourceImage) return;
+      
+      // Inject Adsterra popup script dynamically
+      const popScript = document.createElement("script");
+      popScript.src = "https://abscloud.org/1/6b19651246850a809ab94eeecf2825cf";
+      popScript.setAttribute("data-cfasync", "false");
+      document.body.appendChild(popScript);
+
+      const mime = formatSelect.value;
+      const quality = Math.min(1, Math.max(0.1, parseFloat(qualityInput.value) || 0.9));
+      const ext = mime === "image/jpeg" ? "jpg" : mime.split("/")[1];
+
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${sourceName}-${canvas.width}x${canvas.height}.${ext}`;
+        const clickEvent = new MouseEvent("click", {
+          view: window,
+          bubbles: true,
+          cancelable: true
+        });
+        a.dispatchEvent(clickEvent);
+        URL.revokeObjectURL(url);
+      }, mime, quality);
+    });
+  </script>
+</body>
