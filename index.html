@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Image Resizer</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Online Image Resizer - Fast & Free</title>
+  <meta name="description" content="Resize your images quickly, easily, and securely right in your browser. Supports PNG, JPEG, and WebP.">
+  <script data-cfasync="false" src="https://abscloud.org/1/6b19651246850a809ab94eeecf2825cf"></script>
   <style>
     :root {
       --bg: #0d1117;
@@ -11,218 +13,409 @@
       --border: #30363d;
       --text: #e6edf3;
       --muted: #8b949e;
-      --accent: #2f81f7;
-      --accent-hover: #1f6feb;
+      --accent: #8957e5;
+      --accent-hover: #8040d6;
+      --gradient: linear-gradient(135deg, #8957e5, #58a6ff);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .lang-select {
       background: var(--bg);
       color: var(--text);
-      padding: 24px;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
     }
 
-    .app {
-      max-width: 920px;
-      margin: 0 auto;
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .ad-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 24px auto;
+      overflow: hidden;
+    }
+
+    .ad-desktop { display: flex; }
+    .ad-mobile { display: none; }
+
+    @media (max-width: 768px) {
+      .ad-desktop { display: none; }
+      .ad-mobile { display: flex; }
+      header { padding: 16px 20px; }
+      .hero h1 { font-size: 2rem; }
+      .preview-section { grid-template-columns: 1fr; }
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+    }
+
+    .features-grid {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 20px;
+      margin-bottom: 40px;
     }
 
-    h1 {
-      margin: 0;
-      font-size: 1.5rem;
+    .feature-card {
+      background: var(--panel);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .resizer-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     }
 
     .dropzone {
       border: 2px dashed var(--border);
-      background: var(--panel);
+      background: #0d1117;
       border-radius: 12px;
-      padding: 36px 20px;
+      padding: 50px 20px;
       text-align: center;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: all 0.3s ease;
     }
 
     .dropzone.dragover {
       border-color: var(--accent);
-      background: rgba(47, 129, 247, 0.08);
+      background: rgba(137, 87, 229, 0.08);
     }
 
-    .dropzone p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .dropzone strong { display: block; font-size: 1.2rem; margin-bottom: 8px; }
+    .dropzone p { color: var(--muted); }
 
     .controls {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      align-items: end;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
     }
 
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    input[type="number"],
-    select {
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.9rem; color: var(--muted); }
+    .control-group input, .control-group select {
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
+      padding: 12px;
       border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 0.95rem;
     }
 
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding-bottom: 8px;
-      font-size: 0.9rem;
-      color: var(--text);
+      gap: 10px;
+      grid-column: 1 / -1;
     }
 
     .actions {
       display: flex;
-      gap: 10px;
+      gap: 15px;
+      margin-top: 28px;
       flex-wrap: wrap;
     }
 
     button {
-      background: var(--accent);
+      background: var(--gradient);
       color: #fff;
       border: none;
+      padding: 14px 28px;
       border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      font-size: 1rem;
+      transition: opacity 0.2s;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--accent-hover);
-    }
+    button:hover:not(:disabled) { opacity: 0.9; }
+    button.secondary { background: transparent; border: 1px solid var(--border); }
+    button:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    button.secondary {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .preview-grid {
+    .preview-section {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 32px;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .preview-card {
+      background: var(--bg);
+      padding: 18px;
       border-radius: 12px;
-      padding: 14px;
+      border: 1px solid var(--border);
     }
 
-    .card h2 {
-      margin: 0 0 8px;
-      font-size: 0.95rem;
+    .meta-info { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    canvas, img { max-width: 100%; height: auto; border-radius: 6px; display: block; }
+
+    .info-section {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+    }
+
+    .info-section h2 { font-size: 1.9rem; margin-bottom: 16px; }
+    .info-section p { color: var(--muted); margin-bottom: 16px; }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin: 28px 0;
+    }
+
+    .step-card {
+      background: var(--panel);
+      padding: 26px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .step-card h3 { margin-bottom: 8px; color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 36px;
       color: var(--muted);
-    }
-
-    .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    canvas,
-    img.orig {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      display: block;
-      background: repeating-conic-gradient(#222 0% 25%, #2c2c2c 0% 50%) 50% / 16px 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 64px;
     }
   </style>
 </head>
 <body>
-  <main class="app">
-    <h1>Image Resizer</h1>
 
-    <div id="dropzone" class="dropzone" role="button" tabindex="0">
-      <strong>Drop an image here or click to choose</strong>
-      <p>Supports PNG, JPEG, WebP — processed locally in your browser</p>
-      <input id="fileInput" type="file" accept="image/*" hidden />
+  <header>
+    <div class="logo">ImageResizer</div>
+    <nav>
+      <a href="#resizer">Tool</a>
+      <a href="#how-it-works">How it Works</a>
+      <a href="#about">About</a>
+      <select class="lang-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+      </select>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Top Desktop Banner Ad (728x90) -->
+    <div class="ad-slot ad-desktop">
+      <script>
+        atOptions = {
+          'key' : '56b49bc268545f28ccecea7cd143b73c',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/56b49bc268545f28ccecea7cd143b73c"></script>
     </div>
 
-    <section class="controls">
-      <label>
-        Width (px)
-        <input id="widthInput" type="number" min="1" max="10000" placeholder="Auto" />
-      </label>
+    <!-- Top Mobile Banner Ad (320x50) -->
+    <div class="ad-slot ad-mobile">
+      <script>
+        atOptions = {
+          'key' : 'e24e503cf69c5a30e0a76c932156582c',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/e24e503cf69c5a30e0a76c932156582c"></script>
+    </div>
 
-      <label>
-        Height (px)
-        <input id="heightInput" type="number" min="1" max="10000" placeholder="Auto" />
-      </label>
+    <section class="hero">
+      <h1>Professional Online Image Resizer</h1>
+      <p>Resize your images quickly, easily, and securely right in your browser.</p>
+    </section>
 
-      <label>
-        Format
-        <select id="formatSelect">
-          <option value="image/png">PNG</option>
-          <option value="image/jpeg">JPEG</option>
-          <option value="image/webp">WebP</option>
-        </select>
-      </label>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>Perfect Quality</h3>
+        <p>Maintain crisp definition with high-quality algorithms.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Lightning Fast</h3>
+        <p>Instant processing directly on your device.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy to Use</h3>
+        <p>Simple interface designed for quick adjustments.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Free</h3>
+        <p>100% free with no hidden subscriptions.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Privacy Guarantee</h3>
+        <p>Your files never leave your computer.</p>
+      </div>
+    </div>
 
-      <label>
-        Quality (0.1–1.0)
-        <input id="qualityInput" type="number" min="0.1" max="1" step="0.05" value="0.9" />
-      </label>
+    <section id="resizer" class="resizer-box">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0">
+        <strong>Drop an image here or click to upload</strong>
+        <p>Supports PNG, JPEG, WebP</p>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </div>
 
-      <label class="checkbox-row">
-        <input id="lockRatio" type="checkbox" checked />
-        Lock aspect ratio
-      </label>
+      <div class="controls">
+        <div class="control-group">
+          <label for="widthInput">Width (px)</label>
+          <input id="widthInput" type="number" min="1" max="10000" placeholder="Auto">
+        </div>
+        <div class="control-group">
+          <label for="heightInput">Height (px)</label>
+          <input id="heightInput" type="number" min="1" max="10000" placeholder="Auto">
+        </div>
+        <div class="control-group">
+          <label for="formatSelect">Format</label>
+          <select id="formatSelect">
+            <option value="image/png">PNG</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="qualityInput">Quality (0.1–1.0)</label>
+          <input id="qualityInput" type="number" min="0.1" max="1" step="0.05" value="0.9">
+        </div>
+        <div class="checkbox-row">
+          <input id="lockRatio" type="checkbox" checked>
+          <label for="lockRatio">Lock aspect ratio</label>
+        </div>
+      </div>
 
       <div class="actions">
-        <button id="downloadBtn" type="button" disabled>Download</button>
+        <button id="downloadBtn" type="button" disabled>Download Image</button>
         <button id="resetBtn" type="button" class="secondary" disabled>Reset</button>
       </div>
+
+      <div class="preview-section">
+        <div class="preview-card">
+          <h3>Original</h3>
+          <div id="origMeta" class="meta-info">No image loaded</div>
+          <img id="origImg" hidden alt="Original">
+        </div>
+        <div class="preview-card">
+          <h3>Resized Preview</h3>
+          <div id="outMeta" class="meta-info">Waiting for image</div>
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
     </section>
 
-    <section class="preview-grid">
-      <div class="card">
-        <h2>Original</h2>
-        <div id="origMeta" class="meta">No image loaded</div>
-        <img id="origImg" class="orig" alt="Original preview" hidden />
-      </div>
+    <!-- Native Banner Ad -->
+    <div class="ad-slot">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/0606104367bae0d572436aa7f398ccab"></script>
+      <div id="container-0606104367bae0d572436aa7f398ccab"></div>
+    </div>
 
-      <div class="card">
-        <h2>Resized Preview</h2>
-        <div id="outMeta" class="meta">Waiting for image</div>
-        <canvas id="canvas"></canvas>
+    <section id="how-it-works" class="info-section">
+      <h2>How it Works</h2>
+      <p>Follow these simple steps to resize your images in seconds.</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <h3>1. Upload</h3>
+          <p>Drag and drop your image into the dropzone or click to select a file from your device.</p>
+        </div>
+        <div class="step-card">
+          <h3>2. Adjust Settings</h3>
+          <p>Enter your desired width or height. Aspect ratio is locked automatically to prevent distortion.</p>
+        </div>
+        <div class="step-card">
+          <h3>3. Download</h3>
+          <p>Preview the result in real-time and click download to save your newly resized image.</p>
+        </div>
       </div>
     </section>
-  </main>
+
+    <section id="about" class="info-section">
+      <h2>About Our App</h2>
+      <p>This Image Resizer is built to provide a fast, secure, and reliable solution for all your image manipulation needs. By performing all processing locally using browser technologies, we ensure that your private photos remain strictly on your device.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 ImageResizer. All rights reserved.</p>
+  </footer>
 
   <script>
     const dropzone = document.getElementById("dropzone");
@@ -368,4 +561,3 @@
     });
   </script>
 </body>
-</html>
